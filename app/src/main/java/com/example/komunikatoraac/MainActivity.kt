@@ -148,4 +148,214 @@ fun AACAppScreen(onSpeak: (String) -> Unit) {
             SymbolItem(26, "Ja", "\uD83D\uDE4B", "Osoby", Color(0xFFFFF9C4)),
             SymbolItem(27, "Lekarz", "\uD83E\uDE7A", "Osoby", Color(0xFFFFF9C4)),
             SymbolItem(28, "Pielęgniarka", "\uD83C\uDFE5", "Osoby", Color(0xFFFFF9C4)),
-            SymbolItem(29, "Rodzina", "\uD83D\uDC6
+            SymbolItem(29, "Rodzina", "\uD83D\uDC6A", "Osoby", Color(0xFFFFF9C4))
+        )
+    }
+
+    val filteredSymbols = if (selectedCategory == "Wszystkie") {
+        allSymbols
+    } else {
+        allSymbols.filter { it.category == selectedCategory }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(12.dp)
+    ) {
+        SentenceBar(
+            sentenceList = sentenceList,
+            onSpeakSentence = {
+                val fullText = sentenceList.joinToString(" ") { it.label }
+                onSpeak(fullText)
+            },
+            onRemoveLast = {
+                if (sentenceList.isNotEmpty()) {
+                    sentenceList.removeAt(sentenceList.lastIndex)
+                }
+            },
+            onClearAll = {
+                sentenceList.clear()
+            }
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            categories.forEach { category ->
+                val isSelected = category == selectedCategory
+                FilterChip(
+                    selected = isSelected,
+                    onClick = { selectedCategory = category },
+                    label = {
+                        Text(
+                            text = category,
+                            fontSize = 18.sp,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                            modifier = Modifier.padding(vertical = 6.dp, horizontal = 4.dp)
+                        )
+                    },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = Color(0xFF1976D2),
+                        selectedLabelColor = Color.White
+                    )
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(minSize = 140.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxSize()
+        ) {
+            items(filteredSymbols) { item ->
+                SymbolCard(
+                    item = item,
+                    onClick = {
+                        onSpeak(item.label)
+                        if (!item.speakImmediate) {
+                            sentenceList.add(item)
+                        }
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun SentenceBar(
+    sentenceList: List<SymbolItem>,
+    onSpeakSentence: () -> Unit,
+    onRemoveLast: () -> Unit,
+    onClearAll: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(100.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color.White)
+            .border(2.dp, Color(0xFF1976D2), RoundedCornerShape(16.dp))
+            .padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Row(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .clickable { onSpeakSentence() }
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            if (sentenceList.isEmpty()) {
+                Text(
+                    text = "Dotknij kafelki poniżej, aby ułożyć zdanie...",
+                    color = Color.Gray,
+                    fontSize = 18.sp
+                )
+            } else {
+                sentenceList.forEach { item ->
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .background(item.color, RoundedCornerShape(8.dp))
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Text(text = item.emoji, fontSize = 26.sp)
+                        Text(text = item.label, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+
+        Button(
+            onClick = onSpeakSentence,
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier
+                .fillMaxHeight()
+                .padding(horizontal = 4.dp)
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Mów", modifier = Modifier.size(32.dp))
+                Text("MÓW", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            }
+        }
+
+        IconButton(
+            onClick = onRemoveLast,
+            modifier = Modifier
+                .size(64.dp)
+                .background(Color(0xFFFFF3E0), RoundedCornerShape(12.dp))
+        ) {
+            Icon(
+                Icons.AutoMirrored.Filled.Backspace,
+                contentDescription = "Usuń ostatni",
+                tint = Color(0xFFE65100),
+                modifier = Modifier.size(30.dp)
+            )
+        }
+
+        Spacer(modifier = Modifier.width(6.dp))
+
+        IconButton(
+            onClick = onClearAll,
+            modifier = Modifier
+                .size(64.dp)
+                .background(Color(0xFFFFEBEE), RoundedCornerShape(12.dp))
+        ) {
+            Icon(
+                Icons.Default.Delete,
+                contentDescription = "Wyczyść",
+                tint = Color(0xFFC62828),
+                modifier = Modifier.size(30.dp)
+            )
+        }
+    }
+}
+
+@Composable
+fun SymbolCard(item: SymbolItem, onClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .height(145.dp)
+            .fillMaxWidth()
+            .clickable { onClick() },
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = item.color),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = item.emoji,
+                fontSize = 44.sp
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = item.label,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.Black,
+                textAlign = TextAlign.Center,
+                lineHeight = 20.sp
+            )
+        }
+    }
+}
