@@ -93,18 +93,26 @@ fun AACAppScreen(onSpeak: (String) -> Unit) {
     val sentenceList = remember { mutableStateListOf<SymbolItem>() }
     var selectedCategory by remember { mutableStateOf("Wszystkie") }
 
-    val categories = listOf("Wszystkie", "Szybkie", "Potrzeby", "Zdrowie", "Jedzenie", "Osoby", "Emocje")
+    val categories = listOf("Wszystkie", "Emocje", "Szybkie", "Potrzeby", "Zdrowie", "Jedzenie", "Osoby")
 
     val allSymbols = remember {
         listOf(
+            SymbolItem(30, "Dobrze", "😊", "Emocje", Color(0xFFC8E6C9)),
+            SymbolItem(31, "Źle", "😞", "Emocje", Color(0xFFFFCDD2)),
+            SymbolItem(32, "Boję się", "😨", "Emocje", Color(0xFFE1BEE7)),
+            SymbolItem(33, "Kocham Cię", "❤️", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
+            SymbolItem(37, "Kocham Was", "❤️", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
+            SymbolItem(38, "Kocham Danusię", "❤️", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
+            SymbolItem(39, "Kocham Łukasza", "❤️", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
+            SymbolItem(40, "Kocham Augri", "❤️", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
+            SymbolItem(41, "Kocham Michała", "❤️", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
+            SymbolItem(42, "Kocham Martę", "❤️", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
+            SymbolItem(43, "Kocham Olę", "❤️", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
+            SymbolItem(44, "Kocham Nikolę", "❤️", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
+            SymbolItem(45, "Kocham Bartka", "❤️", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
+
+            SymbolItem(46, "Rozumiem wszystko, ale mówić nie mogę", "🗣️", "Szybkie", Color(0xFFFFE0B2), speakImmediate = true),
+            SymbolItem(47, "Nie rozumiem, co mówicie", "❓", "Szybkie", Color(0xFFFFE0B2), speakImmediate = true),
             SymbolItem(1, "TAK", "✅", "Szybkie", Color(0xFFC8E6C9), speakImmediate = true),
             SymbolItem(2, "NIE", "❌", "Szybkie", Color(0xFFFFCDD2), speakImmediate = true),
-            SymbolItem(3, "POMOCY!", "🆘", "Szybkie", Color(0xFFFF8A80), speakImmediate = true),
-            SymbolItem(4, "BOLI MNIE", "⚡", "Zdrowie", Color(0xFFFFCDD2), speakImmediate = true),
-            SymbolItem(5, "Dziękuję", "🙏", "Szybkie", Color(0xFFE1BEE7), speakImmediate = true),
-            SymbolItem(6, "Proszę", "🤲", "Szybkie", Color(0xFFE1BEE7), speakImmediate = true),
-            SymbolItem(34, "Dzięki Michał, że zrobiłeś aplikację", "🙌", "Szybkie", Color(0xFFE1BEE7), speakImmediate = true),
-            SymbolItem(35, "Idźcie sobie, chcę spać", "😴", "Szybkie", Color(0xFFBBDEFB), speakImmediate = true),
-
-            SymbolItem(7, "Chcę pić", "💧", "Potrzeby", Color(0xFFBBDEFB)),
-            SymbolItem(8, "Chcę jeść", "🍽️", "Pot
+            SymbolItem(3, "POMOCY!", "🆘", "
