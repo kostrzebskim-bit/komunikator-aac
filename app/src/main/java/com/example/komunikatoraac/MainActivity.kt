@@ -1,5 +1,8 @@
 package com.example.komunikatoraac
 
+// WERSJA APLIKACJI: v1.0
+private const val APP_VERSION = "v1.0"
+
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.widget.Toast
@@ -201,6 +204,16 @@ fun AACAppScreen(onSpeak: (String) -> Unit) {
             .fillMaxSize()
             .padding(12.dp)
     ) {
+        Text(
+            text = "Wersja: $APP_VERSION",
+            fontSize = 12.sp,
+            color = Color.Gray,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 4.dp),
+            textAlign = TextAlign.End
+        )
+
         SentenceBar(
             sentenceList = sentenceList,
             onSpeakSentence = {
