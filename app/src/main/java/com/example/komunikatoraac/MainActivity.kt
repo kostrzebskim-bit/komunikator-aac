@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Delete
@@ -92,8 +93,20 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
 fun AACAppScreen(onSpeak: (String) -> Unit) {
     val sentenceList = remember { mutableStateListOf<SymbolItem>() }
     var selectedCategory by remember { mutableStateOf("Wszystkie") }
+    val categoryHistory = remember { mutableStateListOf<String>() }
 
-    val categories = listOf("Wszystkie", "Emocje", "Szybkie", "Potrzeby", "Zdrowie", "Jedzenie", "Osoby")
+    val categories = listOf(
+        "Wszystkie",
+        "Emocje",
+        "Jedzenie",
+        "Szybkie",
+        "Potrzeby",
+        "Zdrowie",
+        "Otoczenie",
+        "Rozmowa",
+        "Osoby",
+        "Czas"
+    )
 
     val allSymbols = remember {
         listOf(
@@ -111,8 +124,15 @@ fun AACAppScreen(onSpeak: (String) -> Unit) {
             SymbolItem(44, "Kocham Nikolę", "\u2764\uFE0F", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
             SymbolItem(45, "Kocham Bartka", "\u2764\uFE0F", "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
 
+            SymbolItem(21, "Woda", "\uD83E\uDD64", "Jedzenie", Color(0xFFFFF9C4)),
+            SymbolItem(22, "Herbata", "\u2615", "Jedzenie", Color(0xFFFFF9C4)),
+            SymbolItem(23, "Zupa", "\uD83C\uDF72", "Jedzenie", Color(0xFFFFF9C4)),
+            SymbolItem(24, "Chleb", "\uD83C\uDF5E", "Jedzenie", Color(0xFFFFF9C4)),
+            SymbolItem(25, "Owoc", "\uD83C\uDF4E", "Jedzenie", Color(0xFFFFF9C4)),
+
             SymbolItem(46, "Rozumiem wszystko, ale mówić nie mogę", "\uD83D\uDDE3", "Szybkie", Color(0xFFFFE0B2), speakImmediate = true),
             SymbolItem(47, "Nie rozumiem, co mówicie", "\u2753", "Szybkie", Color(0xFFFFE0B2), speakImmediate = true),
+            SymbolItem(48, "Chcę, żeby Michał dodał więcej opcji, bo nie ma wszystkich", "\u2795", "Szybkie", Color(0xFFE1BEE7), speakImmediate = true),
             SymbolItem(1, "TAK", "\u2705", "Szybkie", Color(0xFFC8E6C9), speakImmediate = true),
             SymbolItem(2, "NIE", "\u274C", "Szybkie", Color(0xFFFFCDD2), speakImmediate = true),
             SymbolItem(3, "POMOCY!", "\uD83C\uDD98", "Szybkie", Color(0xFFFF8A80), speakImmediate = true),
@@ -139,16 +159,32 @@ fun AACAppScreen(onSpeak: (String) -> Unit) {
             SymbolItem(19, "Leki", "\uD83D\uDC8A", "Zdrowie", Color(0xFFFFCDD2)),
             SymbolItem(20, "Duszno mi", "\uD83D\uDE2E", "Zdrowie", Color(0xFFFFCDD2)),
 
-            SymbolItem(21, "Woda", "\uD83E\uDD64", "Jedzenie", Color(0xFFFFF9C4)),
-            SymbolItem(22, "Herbata", "\u2615", "Jedzenie", Color(0xFFFFF9C4)),
-            SymbolItem(23, "Zupa", "\uD83C\uDF72", "Jedzenie", Color(0xFFFFF9C4)),
-            SymbolItem(24, "Chleb", "\uD83C\uDF5E", "Jedzenie", Color(0xFFFFF9C4)),
-            SymbolItem(25, "Owoc", "\uD83C\uDF4E", "Jedzenie", Color(0xFFFFF9C4)),
+            SymbolItem(49, "Włącz telewizor", "\uD83D\uDCFA", "Otoczenie", Color(0xFFDCEDC8), speakImmediate = true),
+            SymbolItem(50, "Włącz muzykę", "\uD83C\uDFB5", "Otoczenie", Color(0xFFDCEDC8), speakImmediate = true),
+            SymbolItem(51, "Zapal światło", "\uD83D\uDCA1", "Otoczenie", Color(0xFFFFF9C4), speakImmediate = true),
+            SymbolItem(52, "Zgaś światło", "\uD83C\uDF19", "Otoczenie", Color(0xFFD1C4E9), speakImmediate = true),
+            SymbolItem(53, "Otwórz okno", "\uD83E\uDE9F", "Otoczenie", Color(0xFFB3E5FC), speakImmediate = true),
+            SymbolItem(54, "Zamknij okno", "\uD83D\uDEAA", "Otoczenie", Color(0xFFB3E5FC), speakImmediate = true),
+            SymbolItem(55, "Za głośno", "\uD83D\uDD0A", "Otoczenie", Color(0xFFFFCCBC), speakImmediate = true),
+            SymbolItem(56, "Za cicho", "\uD83D\uDD08", "Otoczenie", Color(0xFFFFCCBC), speakImmediate = true),
+
+            SymbolItem(57, "Cześć", "\uD83D\uDC4B", "Rozmowa", Color(0xFFC8E6C9), speakImmediate = true),
+            SymbolItem(58, "Do widzenia", "\uD83D\uDC4B", "Rozmowa", Color(0xFFE1BEE7), speakImmediate = true),
+            SymbolItem(59, "Co słychać?", "\uD83D\uDCAC", "Rozmowa", Color(0xFFBBDEFB), speakImmediate = true),
+            SymbolItem(60, "Opowiedz coś", "\uD83D\uDDE3", "Rozmowa", Color(0xFFBBDEFB), speakImmediate = true),
+            SymbolItem(61, "Zostań jeszcze", "\uD83E\uDD17", "Rozmowa", Color(0xFFF8BBD0), speakImmediate = true),
+            SymbolItem(62, "Zadzwoń do rodziny", "\uD83D\uDCDE", "Rozmowa", Color(0xFFFFE0B2), speakImmediate = true),
 
             SymbolItem(26, "Ja", "\uD83D\uDE4B", "Osoby", Color(0xFFFFF9C4)),
             SymbolItem(27, "Lekarz", "\uD83E\uDE7A", "Osoby", Color(0xFFFFF9C4)),
             SymbolItem(28, "Pielęgniarka", "\uD83C\uDFE5", "Osoby", Color(0xFFFFF9C4)),
-            SymbolItem(29, "Rodzina", "\uD83D\uDC6A", "Osoby", Color(0xFFFFF9C4))
+            SymbolItem(29, "Rodzina", "\uD83D\uDC6A", "Osoby", Color(0xFFFFF9C4)),
+
+            SymbolItem(63, "Teraz", "\u23F0", "Czas", Color(0xFFE0F2F1)),
+            SymbolItem(64, "Zaraz", "\u23F3", "Czas", Color(0xFFE0F2F1)),
+            SymbolItem(65, "Później", "\uD83D\uDD52", "Czas", Color(0xFFE0F2F1)),
+            SymbolItem(66, "Dzisiaj", "\uD83D\uDCC5", "Czas", Color(0xFFE0F2F1)),
+            SymbolItem(67, "Jutro", "\u2600\uFE0F", "Czas", Color(0xFFE0F2F1))
         )
     }
 
@@ -157,6 +193,8 @@ fun AACAppScreen(onSpeak: (String) -> Unit) {
     } else {
         allSymbols.filter { it.category == selectedCategory }
     }
+
+    val canGoBack = categoryHistory.isNotEmpty() || selectedCategory != "Wszystkie"
 
     Column(
         modifier = Modifier
@@ -191,7 +229,12 @@ fun AACAppScreen(onSpeak: (String) -> Unit) {
                 val isSelected = category == selectedCategory
                 FilterChip(
                     selected = isSelected,
-                    onClick = { selectedCategory = category },
+                    onClick = {
+                        if (category != selectedCategory) {
+                            categoryHistory.add(selectedCategory)
+                            selectedCategory = category
+                        }
+                    },
                     label = {
                         Text(
                             text = category,
@@ -206,6 +249,41 @@ fun AACAppScreen(onSpeak: (String) -> Unit) {
                     )
                 )
             }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Button(
+            onClick = {
+                if (categoryHistory.isNotEmpty()) {
+                    selectedCategory = categoryHistory.removeAt(categoryHistory.lastIndex)
+                } else {
+                    selectedCategory = "Wszystkie"
+                }
+            },
+            enabled = canGoBack,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFFEF6C00),
+                contentColor = Color.White,
+                disabledContainerColor = Color(0xFFE0E0E0),
+                disabledContentColor = Color.Gray
+            ),
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(60.dp)
+        ) {
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Cofnij",
+                modifier = Modifier.size(30.dp)
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = "COFNIJ DO POPRZEDNIEJ PLANSZY",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold
+            )
         }
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -350,11 +428,11 @@ fun SymbolCard(item: SymbolItem, onClick: () -> Unit) {
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = item.label,
-                fontSize = 18.sp,
+                fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black,
                 textAlign = TextAlign.Center,
-                lineHeight = 20.sp
+                lineHeight = 19.sp
             )
         }
     }
