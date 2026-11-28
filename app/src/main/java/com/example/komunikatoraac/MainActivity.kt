@@ -32,8 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
 
-// WERSJA APLIKACJI: v1.3
-private const val APP_VERSION = "v1.3"
+// WERSJA APLIKACJI: v1.4
+private const val APP_VERSION = "v1.4"
 
 private fun ico(codePoint: Int): String = String(Character.toChars(codePoint))
 
@@ -121,14 +121,6 @@ fun AACAppScreen(onSpeak: (String) -> Unit) {
             SymbolItem(32, "Boję się", ico(0x1F628), "Emocje", Color(0xFFE1BEE7)),
             SymbolItem(33, "Kocham Cię", ico(0x2764), "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
             SymbolItem(37, "Kocham Was", ico(0x2764), "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
-            SymbolItem(38, "Kocham Danusię", ico(0x2764), "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
-            SymbolItem(39, "Kocham Łukasza", ico(0x2764), "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
-            SymbolItem(40, "Kocham Augri", ico(0x2764), "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
-            SymbolItem(41, "Kocham Michała", ico(0x2764), "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
-            SymbolItem(42, "Kocham Martę", ico(0x2764), "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
-            SymbolItem(43, "Kocham Olę", ico(0x2764), "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
-            SymbolItem(44, "Kocham Nikolę", ico(0x2764), "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
-            SymbolItem(45, "Kocham Bartka", ico(0x2764), "Emocje", Color(0xFFF8BBD0), speakImmediate = true),
             SymbolItem(68, "Dodaj coś jeszcze z kategorii Emocje", ico(0x2795), "Emocje", Color(0xFFE8EAF6), speakImmediate = true),
 
             SymbolItem(77, "Uśmiecham się", ico(0x1F60A), "Mimika", Color(0xFFFFF59D), speakImmediate = true),
