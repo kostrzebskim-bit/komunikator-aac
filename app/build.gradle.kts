@@ -9,9 +9,9 @@ android {
 
     defaultConfig {
         applicationId = "com.example.komunikatoraac"
-        minSdk = 21
+        minSdk = 24
         targetSdk = 34
-        versionCode = 2
+        versionCode = 1
         versionName = "1.0"
     }
 
